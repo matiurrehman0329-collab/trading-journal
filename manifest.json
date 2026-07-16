@@ -14,6 +14,22 @@
   "dir": "ltr",
   "categories": ["finance", "productivity", "business"],
   "prefer_related_applications": false,
+  "screenshots": [
+    {
+      "src": "screenshots/screenshot-mobile.png",
+      "sizes": "412x915",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Trading journal dashboard on mobile"
+    },
+    {
+      "src": "screenshots/screenshot-desktop.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Trading journal dashboard on desktop"
+    }
+  ],
   "icons": [
     {
       "src": "icons/icon-192.png",
@@ -29,3 +45,4 @@
     }
   ]
 }
+
