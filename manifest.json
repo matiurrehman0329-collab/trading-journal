@@ -1,13 +1,19 @@
 {
+  "id": "/trading-journal/",
   "name": "My Trading Journal",
   "short_name": "TJ Journal",
   "description": "SBT trading journal with multi-account support, calendar, and analytics.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "background_color": "#0b0e14",
   "theme_color": "#0b0e14",
   "orientation": "any",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["finance", "productivity", "business"],
+  "prefer_related_applications": false,
   "icons": [
     {
       "src": "icons/icon-192.png",
