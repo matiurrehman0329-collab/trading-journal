@@ -17,8 +17,6 @@
     --text-main: #f3f4f6;
     --text-muted: #8a8f98;
     --text-dim: #555961;
-    --accent-purple: #7c3aed;
-    --accent-purple-hover: #6d28d9;
     --green: #10b981;
     --red: #ef4444;
     --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
@@ -161,38 +159,13 @@
   .feedback-label { font-size: 9px; letter-spacing: 0.08em; color: var(--text-dim); font-weight: 700; }
   .feedback-item {
     font-size: 11px;
-    color: #a78bfa;
+    color: #d1d5db;
     display: flex;
     align-items: center;
     gap: 6px;
     cursor: pointer;
   }
   .feedback-item.muted { color: var(--text-muted); }
-
-  .premium-card {
-    margin-top: 8px;
-    background: linear-gradient(180deg, #161124 0%, #0e0b16 100%);
-    border: 1px solid #2e1f54;
-    border-radius: 10px;
-    padding: 12px;
-  }
-  .premium-tag { font-size: 9px; font-weight: 700; color: #a78bfa; letter-spacing: 0.06em; }
-  .premium-title { font-weight: 700; font-size: 13px; margin: 3px 0; color: #fff; }
-  .premium-desc { font-size: 10px; color: var(--text-muted); margin-bottom: 8px; }
-  .premium-price { font-size: 14px; font-weight: 700; color: #a78bfa; margin-bottom: 8px; }
-  .premium-price span { font-size: 10px; color: var(--text-muted); font-weight: 400; }
-  .btn-premium {
-    width: 100%;
-    background: var(--accent-purple);
-    color: #fff;
-    border: none;
-    border-radius: 6px;
-    padding: 7px;
-    font-weight: 600;
-    font-size: 11px;
-    cursor: pointer;
-  }
-  .btn-premium:hover { background: var(--accent-purple-hover); }
 
   /* Main Area */
   .main-wrapper {
@@ -291,26 +264,14 @@
     opacity: 0.85;
   }
 
-  /* Plan Banner */
+  /* Content Area */
   .content-container {
-    padding: 16px 28px 40px;
+    padding: 20px 28px 40px;
     max-width: 1400px;
     width: 100%;
     margin: 0 auto;
   }
 
-  .plan-banner {
-    background: #0d0d0d;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 12px 18px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 20px;
-  }
-  .plan-banner h4 { font-size: 12px; font-weight: 600; margin-bottom: 2px; }
-  .plan-banner p { font-size: 11px; color: var(--text-muted); }
   .btn-outline {
     background: #141414;
     border: 1px solid var(--border-light);
@@ -771,7 +732,7 @@
     .trade-layout { grid-template-columns: 1fr; }
     .hero-stats-grid { grid-template-columns: repeat(2, 1fr); }
     .sidebar { width: 72px; }
-    .brand-title, .brand-sub, .nav-item span, .premium-card, .feedback-box, .sidebar-links { display: none; }
+    .brand-title, .brand-sub, .nav-item span, .feedback-box, .sidebar-links { display: none; }
   }
 </style>
 </head>
@@ -832,29 +793,21 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
         <span>Notifications</span>
       </div>
-      <div class="nav-item" onclick="alert('Welcome to Trace Flow Performance OS Tour!')">
+      <div class="nav-item" onclick="alert('Welcome to Trace Flow Personal Journal!')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
         <span>Tour</span>
       </div>
     </div>
 
     <div class="sidebar-links">
-      <a class="small-link">Verträge hier kündigen</a>
-      <a class="small-link">Vertrag widerrufen</a>
+      <a class="small-link">Personal Workspace</a>
+      <a class="small-link">Unlimited Local Storage</a>
     </div>
 
     <div class="feedback-box">
-      <div class="feedback-label">FEEDBACK</div>
-      <div class="feedback-item" onclick="alert('Feature request box opened')">💬 What can we add/improve?</div>
-      <div class="feedback-item muted" onclick="alert('Report issue box opened')">🐞 Report issue</div>
-    </div>
-
-    <div class="premium-card">
-      <div class="premium-tag">TRACE FLOW PREMIUM</div>
-      <div class="premium-title">Trade without limits</div>
-      <div class="premium-desc">Full history, unlimited accounts.</div>
-      <div class="premium-price">$6.99 <span>/ month</span></div>
-      <button class="btn-premium" onclick="alert('Trace Flow Premium ($6.99/month)')">View Premium →</button>
+      <div class="feedback-label">NOTES & TOOLS</div>
+      <div class="feedback-item" onclick="switchMainView('add-trade'); switchAddSubTab('calculator');">🧮 Position Sizer</div>
+      <div class="feedback-item muted" onclick="switchMainView('add-trade'); switchAddSubTab('csv');">📥 Import CSV</div>
     </div>
   </aside>
 
@@ -894,14 +847,6 @@
 
     <!-- CONTENT CONTAINER -->
     <div class="content-container">
-      <!-- FREE PLAN BANNER -->
-      <div class="plan-banner">
-        <div>
-          <h4>Free plan: 30-day trade history</h4>
-          <p>Trades older than 30 days stay securely saved. Upgrade to Premium to view your full history at any time.</p>
-        </div>
-        <button class="btn-outline" onclick="alert('Upgrade to Premium')">View Premium</button>
-      </div>
 
       <!-- 1. HOME VIEW -->
       <section id="view-home" class="view-section active">
@@ -1267,10 +1212,10 @@
               <div style="display:flex; justify-content:space-between; align-items:flex-start;">
                 <div>
                   <h3 style="font-size:16px; font-weight:700;">CSV Import</h3>
-                  <p style="font-size:12px; color:var(--text-muted); margin-top:2px;">Upload a broker export, check the detected trades, then add them to the selected journal account.</p>
+                  <p style="font-size:12px; color:var(--text-muted); margin-top:2px;">Upload a broker export, check the detected trades, then add them to your journal account.</p>
                 </div>
                 <div style="display:flex; gap:8px; align-items:center;">
-                  <button class="btn-outline" onclick="alert('Tutorial: Upload MT4/MT5 or Tradovate CSV and click Preview CSV')">▶ Watch tutorial</button>
+                  <button class="btn-outline" onclick="alert('Upload MT4/MT5 or Tradovate CSV and click Preview CSV')">▶ Watch tutorial</button>
                   <span style="background:#0f291e; color:var(--green); border:1px solid #1b4332; padding:4px 10px; border-radius:6px; font-size:10px; font-weight:700;">● AVAILABLE NOW</span>
                 </div>
               </div>
@@ -1562,7 +1507,8 @@
   </div>
 
 <script>
-  // Application State
+  const STORAGE_KEY = 'traceflow_personal_journal_v1';
+
   const state = {
     baseBalance: 50000.00,
     trades: [],
@@ -1574,7 +1520,29 @@
     parsedCsvRows: []
   };
 
-  // Navigation between sidebar views
+  function saveToLocal() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        baseBalance: state.baseBalance,
+        trades: state.trades,
+        importBatches: state.importBatches,
+        costs: state.costs
+      }));
+    } catch (e) {}
+  }
+
+  function loadFromLocal() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      if (typeof saved.baseBalance === 'number') state.baseBalance = saved.baseBalance;
+      if (Array.isArray(saved.trades)) state.trades = saved.trades;
+      if (Array.isArray(saved.importBatches)) state.importBatches = saved.importBatches;
+      if (Array.isArray(saved.costs)) state.costs = saved.costs;
+    } catch (e) {}
+  }
+
   function switchMainView(viewName) {
     document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
     const target = document.getElementById('view-' + viewName);
@@ -1585,7 +1553,6 @@
     });
   }
 
-  // Sub-tabs inside + Add Trade (+ Trade | Calculator | CSV)
   function switchAddSubTab(subName) {
     document.querySelectorAll('.add-subpanel').forEach(el => el.style.display = 'none');
     document.getElementById('sub-' + subName).style.display = 'block';
@@ -1595,7 +1562,6 @@
     });
   }
 
-  // Topbar display unit switcher
   function setDisplayUnit(btn, mode) {
     btn.parentElement.querySelectorAll('.unit-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
@@ -1608,13 +1574,11 @@
     else balEl.textContent = '$' + cur.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
 
-  // Segmented button helper
   function selectSeg(btn, groupId) {
     document.getElementById(groupId).querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
   }
 
-  // P&L Mode (Auto vs Manual)
   function setPnlMode(mode) {
     state.pnlMode = mode;
     document.getElementById('pnl-mode-auto').classList.toggle('active', mode === 'auto');
@@ -1682,11 +1646,11 @@
       pnl
     });
 
+    saveToLocal();
     updateAllStats();
     switchMainView('trades');
   }
 
-  // Position Sizer Calculator
   function updateContractSpecs() {
     const sel = document.getElementById('c-contract');
     const opt = sel.options[sel.selectedIndex];
@@ -1718,7 +1682,6 @@
     const opt = sel.options[sel.selectedIndex];
     const tickSize = parseFloat(opt.dataset.tick);
     const tickVal = parseFloat(opt.dataset.tickval);
-    const ptVal = parseFloat(opt.dataset.ptval);
 
     const balance = parseFloat(document.getElementById('c-balance').value) || 50000;
     const riskInput = parseFloat(document.getElementById('c-risk').value) || 0;
@@ -1756,7 +1719,6 @@
     switchAddSubTab('trade-form');
   }
 
-  // CSV Import Functions
   function handleCsvFileUpload(input) {
     const file = input.files[0];
     if (!file) return;
@@ -1853,6 +1815,7 @@
       count,
       time: new Date().toLocaleTimeString()
     });
+    saveToLocal();
     renderImportHistory();
     updateAllStats();
     document.getElementById('btn-import-csv').style.display = 'none';
@@ -1878,11 +1841,11 @@
   function undoBatch(id, count) {
     state.trades.splice(0, count);
     state.importBatches = state.importBatches.filter(b => b.id !== id);
+    saveToLocal();
     renderImportHistory();
     updateAllStats();
   }
 
-  // Update Home, Trades & Propfirm Stats
   function updateAllStats() {
     const total = state.trades.length;
     const netPnl = state.trades.reduce((sum, t) => sum + t.pnl, 0);
@@ -1924,12 +1887,23 @@
     `).join('');
   }
 
-  // Propfirm Tabs & Calendar
   function switchPropTab(tabName, btn) {
     document.querySelectorAll('.prop-subpanel').forEach(p => p.classList.remove('active'));
     document.getElementById('prop-' + tabName).classList.add('active');
     document.querySelectorAll('.prop-tab').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
+  }
+
+  function renderPropCosts() {
+    const total = state.costs.reduce((s, c) => s + c.amt, 0);
+    document.getElementById('prop-cost-total').textContent = 'USD ' + total.toFixed(2) + ' total';
+    if (!state.costs.length) {
+      document.getElementById('prop-cost-list').innerHTML = 'No costs logged yet.';
+      return;
+    }
+    document.getElementById('prop-cost-list').innerHTML = state.costs.map(c =>
+      `<div class="kv-row"><span>${c.title} (${c.date})</span><strong>$${c.amt.toFixed(2)}</strong></div>`
+    ).join('');
   }
 
   function addPropCost() {
@@ -1938,11 +1912,8 @@
     const amt = parseFloat(document.getElementById('cost-amt').value) || 0;
     if (!amt) return;
     state.costs.push({ title, date, amt });
-    const total = state.costs.reduce((s, c) => s + c.amt, 0);
-    document.getElementById('prop-cost-total').textContent = 'USD ' + total.toFixed(2) + ' total';
-    document.getElementById('prop-cost-list').innerHTML = state.costs.map(c =>
-      `<div class="kv-row"><span>${c.title} (${c.date})</span><strong>$${c.amt.toFixed(2)}</strong></div>`
-    ).join('');
+    saveToLocal();
+    renderPropCosts();
     document.getElementById('cost-amt').value = '';
   }
 
@@ -1950,7 +1921,6 @@
     const grid = document.getElementById('dec-2026-calendar');
     const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     let html = days.map(d => `<div class="cal-head">${d}</div>`).join('');
-    // Dec 1, 2026 is Tuesday (1 empty Mon cell)
     html += `<div></div>`;
     for (let d = 1; d <= 31; d++) {
       html += `<div class="cal-cell">${d}</div>`;
@@ -1958,9 +1928,12 @@
     grid.innerHTML = html;
   }
 
-  // Initialize
+  loadFromLocal();
   calcPositionSize();
   buildDec2026Calendar();
+  renderImportHistory();
+  renderPropCosts();
+  updateAllStats();
 </script>
 </body>
 </html>
